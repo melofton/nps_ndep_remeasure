@@ -304,11 +304,16 @@ p <- ggplot(data = plot_data)+
   labs(color = "", fill = "", pattern = "", x = expression(paste("% change in growth")))+
   ggtitle(expression(paste("Marginal effect of N deposition decrease (per kg N ", ha^-1," ",y^-1,")")))+
   theme(strip.text = element_text(size = 12),
-        legend.position = c(0.77, 0.07),
+        legend.position = c(0.63, 0.07),
         legend.key.size = unit(1.5, "cm"),
-        legend.text = element_text(size = 16))+
+        legend.text = element_text(size = 16),
+        plot.tag.position = c(0.79, 0.09), 
+        plot.tag = element_text(size = 16, hjust = 0, face = "italic"))+
   ggh4x::facetted_pos_scales(x = facet_lims_lst)+
-  scale_pattern_manual(values = c("none","circle"))
+  scale_pattern_manual(values = c("none","circle"))+
+  labs(
+    tag = str_wrap("Note: growth values to the left of 0 on the x-axis indicate an N fertilization effect, while values to the right of 0 indicate N stress.",width = 30)
+  )
 
 ggsave(p,filename = "./visualizations/final_figures/Figure7.tif",
        device = "tiff", height = 15, width = 13, units = "in",dpi = 300)

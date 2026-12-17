@@ -18,6 +18,9 @@ library(metR)
 library(grid)
 library(alphahull)
 library(ggpattern)
+library(gridExtra)
+library(ggh4x)
+library(ggtext)
 
 # needed for creating factorial combinations of S and N dep and for orthogonalization
 mem.maxVSize(vsize = Inf)
@@ -308,7 +311,13 @@ p <- ggplot(data = plot_data)+
         strip.background = element_rect(fill = "white"),
         legend.position = c(0.85, 0.2),
         legend.key.size = unit(1, "cm"),
-        legend.text = element_text(size = 16))
+        legend.text = element_text(size = 16),
+        plot.margin = margin(t = 5.5, r = 10, b = 5.5, l = 5.5, unit = "pt"))+
+  scale_x_continuous(breaks = c(-2.5, 0, 2.5, 5),
+                    labels = c("-2.5\nN as\nfertilizer","0","2.5","5\nN as\nstressor"))
+  #annotation_custom(text_high,xmin=-2.5,xmax=-2.5,ymin=-0.01,ymax=-0.01) + 
+  #annotation_custom(text_low,xmin=4.5,xmax=4.5,ymin=-0.01,ymax=-0.01)#+
+  #coord_cartesian(ylim=c(0,0.35), clip="off")
 ggsave(p,filename = "./visualizations/final_figures/Figure4.tif",
        device = "tiff", height = 6.5, width = 9.5, units = "in")
 
@@ -359,6 +368,10 @@ plot_data3 <- plot_data2 %>%
 
 seg_dat <- plot_data3 %>%
   filter(spp_abbrevs %in% c("Acsa","Bepa","Potr"))
+
+text_high <- textGrob("N as\nfertilizer", gp=gpar(fontsize=12, fontface="bold"))
+text_low <- textGrob("N as\nstressor", gp=gpar(fontsize=12, fontface="bold"))
+
 
 fig5 <- ggplot()+
   geom_hline(yintercept = 0)+
@@ -418,7 +431,12 @@ fig5 <- ggplot()+
                      values = my.cols)+
   guides(color = guide_legend(override.aes = list(shape = c(16,16,16,16,16,16,16,16),
                                                   size = 3)),
-         fill = "none")
+         fill = "none")+
+  annotation_custom(text_high,xmin=-3.6,xmax=-3.6,ymin=-1.5,ymax=-1.5) + 
+  annotation_custom(text_low,xmin=-3.6,xmax=-3.6,ymin=5,ymax=5)+
+  annotation_custom(text_high,xmin=-3,xmax=-3,ymin=-2.2,ymax=-2.2) + 
+  annotation_custom(text_low,xmin=2.75,xmax=2.75,ymin=-2.2,ymax=-2.2)+
+  coord_cartesian(clip="off")
 
 fig5
 
