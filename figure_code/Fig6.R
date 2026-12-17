@@ -421,5 +421,5 @@ labeled_plot <- annotate_figure(
 final_plot <- ggarrange(labeled_plot,
                         fig5_leg2, ncol = 1, nrow = 2, heights = c(7,1))
 
-ggsave(final_plot,filename = "./visualizations/final_figures/Figure6.png",
-       device = "png", bg = "white", height = 10, width = 11, units = "in")
+ggsave(final_plot,filename = "./visualizations/final_figures/Figure6.tif",
+       device = "tiff", bg = "white", height = 10, width = 11, units = "in")

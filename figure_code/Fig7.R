@@ -310,6 +310,6 @@ p <- ggplot(data = plot_data)+
   ggh4x::facetted_pos_scales(x = facet_lims_lst)+
   scale_pattern_manual(values = c("none","circle"))
 
-ggsave(p,filename = "./visualizations/final_figures/Figure7.png",
-       device = "png", height = 15, width = 13, units = "in")
+ggsave(p,filename = "./visualizations/final_figures/Figure7.tif",
+       device = "tiff", height = 15, width = 13, units = "in",dpi = 300)
 

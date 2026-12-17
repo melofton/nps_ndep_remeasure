@@ -309,8 +309,8 @@ p <- ggplot(data = plot_data)+
         legend.position = c(0.85, 0.2),
         legend.key.size = unit(1, "cm"),
         legend.text = element_text(size = 16))
-ggsave(p,filename = "./visualizations/final_figures/Figure4.png",
-       device = "png", height = 6.5, width = 9.5, units = "in")
+ggsave(p,filename = "./visualizations/final_figures/Figure4.tif",
+       device = "tiff", height = 6.5, width = 9.5, units = "in")
 
 fig4_ecos <- final_pred %>%
   select(species, ecoregion) %>%
@@ -422,8 +422,8 @@ fig5 <- ggplot()+
 
 fig5
 
-ggsave(fig5,filename = "./visualizations/final_figures/Figure5.png",
-       device = "png", height = 7, width = 9, units = "in")
+ggsave(fig5,filename = "./visualizations/final_figures/Figure5.tif",
+       device = "tiff", height = 7, width = 9, units = "in")
 
 ggsave(fig5,filename = "./visualizations/final_figures/Figure5_graphicalAbstract.png",
        device = "png", height = 4.5, width = 8, units = "in")
